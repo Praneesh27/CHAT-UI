@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-0 md:p-6">
+    
+    <!-- APP CONTAINER -->
+    <div class="w-full h-screen md:h-[95vh] md:max-w-7xl mx-auto bg-white md:rounded-2xl md:shadow-2xl overflow-hidden flex">
+        
+        <!-- SIDEBAR (Chat List) -->
+        <aside class="hidden md:flex md:flex-col w-full md:w-96 bg-white border-r border-slate-200">
+            
+            <!-- App Header -->
+            <div class="p-6 border-b border-slate-200">
+                <h1 class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">ChatApp</h1>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="p-4 border-b border-slate-200">
+                <input 
+                    type="text" 
+                    placeholder="Search conversations..." 
+                    class="w-full px-4 py-2.5 bg-slate-100 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                    aria-label="Search conversations"
+                />
+            </div>
+            
+            <!-- Chat List -->
+            <div class="flex-1 overflow-y-auto">
+                
+                <!-- Active Chat Item -->
+                <div class="flex items-center gap-3 p-4 hover:bg-slate-50 bg-indigo-50 border-l-4 border-indigo-600 cursor-pointer transition">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 flex-shrink-0"></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-semibold text-slate-900 truncate">Sarah Johnson</h3>
+                            <span class="text-xs text-indigo-600 font-medium">2m</span>
+                        </div>
+                        <p class="text-sm text-slate-600 truncate">That sounds great! Let me know when...</p>
+                    </div>
+                </div>
+                
+                <!-- Chat Item -->
+                <div class="flex items-center gap-3 p-4 hover:bg-slate-50 cursor-pointer transition">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-blue-500 flex-shrink-0"></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-semibold text-slate-900 truncate">Mike Chen</h3>
+                            <span class="text-xs text-slate-500">1h</span>
+                        </div>
+                        <p class="text-sm text-slate-600 truncate">Thanks for your help earlier!</p>
+                    </div>
+                </div>
+                
+                <!-- Chat Item -->
+                <div class="flex items-center gap-3 p-4 hover:bg-slate-50 cursor-pointer transition">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-violet-400 to-purple-500 flex-shrink-0"></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-semibold text-slate-900 truncate">Design Team</h3>
+                            <span class="text-xs text-slate-500">3h</span>
+                        </div>
+                        <p class="text-sm text-slate-600 truncate">New mockups are ready for review</p>
+                    </div>
+                </div>
+                
+                <!-- Chat Item -->
+                <div class="flex items-center gap-3 p-4 hover:bg-slate-50 cursor-pointer transition">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-rose-400 to-pink-500 flex-shrink-0"></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-semibold text-slate-900 truncate">Emma Wilson</h3>
+                            <span class="text-xs text-slate-500">5h</span>
+                        </div>
+                        <p class="text-sm text-slate-600 truncate">See you tomorrow at the meeting</p>
+                    </div>
+                </div>
+                
+                <!-- Chat Item -->
+                <div class="flex items-center gap-3 p-4 hover:bg-slate-50 cursor-pointer transition">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex-shrink-0"></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-semibold text-slate-900 truncate">Alex Rodriguez</h3>
+                            <span class="text-xs text-slate-500">Yesterday</span>
+                        </div>
+                        <p class="text-sm text-slate-600 truncate">Perfect! I'll send it over shortly</p>
+                    </div>
+                </div>
+                
+                <!-- Chat Item -->
+                <div class="flex items-center gap-3 p-4 hover:bg-slate-50 cursor-pointer transition">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-green-500 flex-shrink-0"></div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-semibold text-slate-900 truncate">Dev Team</h3>
+                            <span class="text-xs text-slate-500">Yesterday</span>
+                        </div>
+                        <p class="text-sm text-slate-600 truncate">Code review is complete</p>
+                    </div>
+                </div>
+                
+            </div>
+        </aside>
+        
+        <!-- MAIN CHAT AREA -->
+        <main class="flex-1 flex flex-col bg-slate-50">
+            
+            <!-- CHAT HEADER -->
+            <header class="sticky top-0 z-10 bg-white border-b border-slate-200 px-4 md:px-6 py-4 flex items-center justify-between shadow-sm">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500"></div>
+                        <!-- Online Status Indicator -->
+                        <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+                    </div>
+                    <div>
+                        <h2 class="font-semibold text-slate-900">Sarah Johnson</h2>
+                        <p class="text-xs text-green-600">Online</p>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2">
+                    <button class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center transition" aria-label="Voice call">
+                        <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                    </button>
+                    <button class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center transition" aria-label="Video call">
+                        <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </button>
+                    <button class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center transition" aria-label="More info">
+                        <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- CHAT MESSAGES AREA -->
+            <div class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
+                
+                <!-- Date Separator -->
+                <div class="flex items-center justify-center">
+                    <span class="px-4 py-1.5 bg-white rounded-full text-xs text-slate-600 font-medium shadow-sm">Today</span>
+                </div>
+                
+                <!-- Incoming Message -->
+                <div class="flex items-start gap-2 max-w-[85%] md:max-w-[70%]">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 flex-shrink-0"></div>
+                    <div>
+                        <div class="bg-white px-4 py-2.5 rounded-2xl rounded-tl-sm shadow-sm">
+                            <p class="text-slate-800 text-sm md:text-base">Hey! How are you doing?</p>
+                        </div>
+                        <span class="text-xs text-slate-500 mt-1 ml-2 block">10:30 AM</span>
+                    </div>
+                </div>
+                
+                <!-- Outgoing Message -->
+                <div class="flex items-start gap-2 max-w-[85%] md:max-w-[70%] ml-auto justify-end">
+                    <div>
+                        <div class="bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 rounded-2xl rounded-tr-sm shadow-sm">
+                            <p class="text-white text-sm md:text-base">I'm doing great, thanks! How about you?</p>
+                        </div>
+                        <span class="text-xs text-slate-500 mt-1 mr-2 block text-right">10:31 AM</span>
+                    </div>
+                </div>
+                
+                <!-- Incoming Message -->
+                <div class="flex items-start gap-2 max-w-[85%] md:max-w-[70%]">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 flex-shrink-0"></div>
+                    <div>
+                        <div class="bg-white px-4 py-2.5 rounded-2xl rounded-tl-sm shadow-sm">
+                            <p class="text-slate-800 text-sm md:text-base">Pretty good! Just finished working on that new project we discussed last week. Want to see what I came up with?</p>
+                        </div>
+                        <span class="text-xs text-slate-500 mt-1 ml-2 block">10:32 AM</span>
+                    </div>
+                </div>
+                
+                <!-- Outgoing Message -->
+                <div class="flex items-start gap-2 max-w-[85%] md:max-w-[70%] ml-auto justify-end">
+                    <div>
+                        <div class="bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 rounded-2xl rounded-tr-sm shadow-sm">
+                            <p class="text-white text-sm md:text-base">I'd love to see it</p>
+                        </div>
+                        <span class="text-xs text-slate-500 mt-1 mr-2 block text-right">10:33 AM</span>
+                    </div>
+                </div>
+                
+                <!-- Incoming Image Message -->
+                <div class="flex items-start gap-2 max-w-[85%] md:max-w-[70%]">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 flex-shrink-0"></div>
+                    <div>
+                        <div class="bg-white p-2 rounded-2xl rounded-tl-sm shadow-sm">
+                            <div class="w-64 h-48 bg-gradient-to-br from-slate-200 to-slate-300 rounded-xl flex items-center justify-center">
+                                <svg class="w-12 h-12 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="text-xs text-slate-500 mt-1 ml-2 block">10:34 AM</span>
+                    </div>
+                </div>
+                
+                <!-- Outgoing Message -->
+                <div class="flex items-start gap-2 max-w-[85%] md:max-w-[70%] ml-auto justify-end">
+                    <div>
+                        <div class="bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 rounded-2xl rounded-tr-sm shadow-sm">
+                            <p class="text-white text-sm md:text-base">Wow, this looks amazing! The design is really clean and professional. I especially love the color scheme you chose.</p>
+                        </div>
+                        <span class="text-xs text-slate-500 mt-1 mr-2 block text-right">10:35 AM</span>
+                    </div>
+                </div>
+                
+                <!-- Incoming Message -->
+                <div class="flex items-start gap-2 max-w-[85%] md:max-w-[70%]">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 flex-shrink-0"></div>
+                    <div>
+                        <div class="bg-white px-4 py-2.5 rounded-2xl rounded-tl-sm shadow-sm">
+                            <p class="text-slate-800 text-sm md:text-base">Thank you so much! I really appreciate your feedback 😊</p>
+                        </div>
+                        <span class="text-xs text-slate-500 mt-1 ml-2 block">10:36 AM</span>
+                    </div>
+                </div>
+                
+                <!-- Outgoing Message -->
+                <div class="flex items-start gap-2 max-w-[85%] md:max-w-[70%] ml-auto justify-end">
+                    <div>
+                        <div class="bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-2.5 rounded-2xl rounded-tr-sm shadow-sm">
+                            <p class="text-white text-sm md:text-base">Let's schedule a meeting to discuss the next steps</p>
+                        </div>
+                        <span class="text-xs text-slate-500 mt-1 mr-2 block text-right">Just now</span>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- MESSAGE INPUT AREA -->
+            <div class="sticky bottom-0 bg-white border-t border-slate-200 px-4 md:px-6 py-4 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+                <div class="flex items-center gap-3">
+                    <!-- Attachment Button -->
+                    <button class="w-10 h-10 rounded-full hover:bg-slate-100 flex items-center justify-center flex-shrink-0 transition" aria-label="Attach file">
+                        <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path>
+                        </svg>
+                    </button>
+                    
+                    <!-- Message Input -->
+                    <input 
+                        type="text" 
+                        placeholder="Type a message..." 
+                        class="flex-1 px-4 py-2.5 bg-slate-100 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                        aria-label="Type a message"
+                    />
+                    
+                    <!-- Send Button -->
+                    <button class="w-10 h-10 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 flex items-center justify-center flex-shrink-0 transition shadow-md" aria-label="Send message">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+        </main>
+        
+    </div>
+    
+</body>
+</html>
